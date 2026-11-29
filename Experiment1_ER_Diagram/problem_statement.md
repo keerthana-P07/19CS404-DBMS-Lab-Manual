@@ -64,31 +64,31 @@ The Central Library wants to manage book lending and cultural events.
 - Overdue fines apply for late returns.
 
 ### ER Diagram:
-*Paste or attach your diagram here*  
-![ER Diagram](er_diagram_library.png)
+<img width="1280" height="652" alt="WhatsApp Image 2026-11-29 at 5 09 18 PM" src="https://github.com/user-attachments/assets/36ea27c5-40c3-4f5b-a7e9-d00022494229" />
+
 
 ### Entities and Attributes
-
 | Entity | Attributes (PK, FK) | Notes |
 |--------|--------------------|-------|
-|        |                    |       |
-|        |                    |       |
-|        |                    |       |
-|        |                    |       |
-|        |                    |       |
+| Member | member_id (PK), name | Represents library members. |
+| Book | book_id (PK), title | Represents books available for loan. |
+| Loan | loan_id (PK), date, return_date, member_id (FK), book_id (FK) | Represents the loan transactions between members and books. |
+| Event | event_id (PK), name, date | Represents events that members can register for. |
+| Speaker | speaker_id (PK), name | Represents speakers for events. |
 
 ### Relationships and Constraints
 
 | Relationship | Cardinality | Participation | Notes |
-|--------------|------------|---------------|-------|
-|              |            |               |       |
-|              |            |               |       |
-|              |            |               |       |
+|--------------|-------------|---------------|-------|
+| Member - Loan | 1:N | Mandatory (A member must have at least one loan) | A member can loan multiple books, but a loan belongs to one member. |
+| Book - Loan | 1:N | Mandatory (A book must be loaned to at least one member) | A book can be loaned to multiple members over time, but a loan record is for one book. |
+| Member - Event | M:N | Optional (A member may or may not register for an event) | Members can register for many events, and each event can have many members. |
+| Speaker - Event | M:N | Optional (An event may or may not have a speaker) | An event can have multiple speakers, and a speaker can be assigned to multiple events. |
 
 ### Assumptions
-- 
-- 
-- 
+- Member-Book Loan System: A Member can borrow multiple Books with a Loan representing each borrowing transaction, which includes the loan and return dates.
+- Event Participation: Members can register for multiple Events, and each Event can have multiple Members attending, with optional speakers.
+- Speaker-Event Association: Events may feature one or more Speakers, and a Speaker can be involved in multiple Events.
 
 ---
 
@@ -106,31 +106,35 @@ A popular restaurant wants to manage reservations, orders, and billing.
 - Waiters assigned to serve reservations.
 
 ### ER Diagram:
-*Paste or attach your diagram here*  
-![ER Diagram](er_diagram_restaurant.png)
+<img width="1280" height="853" alt="image" src="https://github.com/user-attachments/assets/bd83734f-2d84-4e83-b19a-1e36fb5ef328" />
+
 
 ### Entities and Attributes
 
 | Entity | Attributes (PK, FK) | Notes |
 |--------|--------------------|-------|
-|        |                    |       |
-|        |                    |       |
-|        |                    |       |
-|        |                    |       |
-|        |                    |       |
-
+| Customer | CustomerID (PK), Name, Contact | Makes reservations. |
+| Reservation | ReservationID (PK), Date, Time, Guests, CustomerID (FK), TableID (FK) | Booking info. |
+| Table | TableID (PK), Capacity, Location | Dining tables. |
+| Order | OrderID (PK), ReservationID (FK), Time | Linked to reservations. |
+| Dish | DishID (PK), Name, Category, Price | Ordered item. |
+| OrderDetail | OrderID (PK, FK), DishID (PK, FK), Quantity | Resolves M:N relationship between Order and Dish. |
+| Bill | BillID (PK), ReservationID (FK), Amount, ServiceCharge | Final payment. |
+| Waiter | WaiterID (PK), Name | Assigned to reservations. |
 ### Relationships and Constraints
-
 | Relationship | Cardinality | Participation | Notes |
-|--------------|------------|---------------|-------|
-|              |            |               |       |
-|              |            |               |       |
-|              |            |               |       |
+|--------------|-------------|---------------|-------|
+| Customer–Reservation | 1:N | Partial | A customer can have multiple reservations. |
+| Reservation–Table | 1:1 | Total | One reservation per table. |
+| Reservation–Order | 1:N | Total | Orders are linked to a reservation. |
+| Order–Dish | M:N | Total | Resolved using OrderDetail. |
+| Reservation–Bill | 1:1 | Total | One bill per reservation. |
+| Reservation–Waiter | 1:1 | Partial | A waiter is assigned to a reservation. |
 
 ### Assumptions
-- 
-- 
-- 
+- Each reservation occupies one table only.
+- Bills always generated per reservation.
+- Service charges fixed percentage (not modeled).
 
 ---
 
